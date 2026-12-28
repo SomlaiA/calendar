@@ -305,16 +305,7 @@
   <script src="script.js"></script>
 
   <!-- Offline működés / Service Worker -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-          .catch(error => {
-            console.error("Service Worker regisztrációs hiba:", error);
-          });
-      });
-    }
-  </script>
+  
 
 </body>
 </html>
