@@ -949,3 +949,146 @@ footer span {
     transform: translateX(16px);
   }
 }
+/* ===== MINIGAME ===== */
+
+.minigame-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.minigame-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 115px;
+  height: 115px;
+  border: 1px solid rgba(100, 80, 60, 0.1);
+  border-radius: 20px;
+  background: #D6C1A3;
+  color: #594B3E;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(90, 70, 50, 0.08);
+  transition: 0.25s;
+}
+
+.minigame-button:hover {
+  transform: translateY(-4px);
+}
+
+.minigame-button span {
+  font-size: 27px;
+}
+
+.minigame-container p {
+  margin-top: 12px;
+  color: #81715F;
+  font-size: 12px;
+}
+
+/* JÁTÉK KÉPERNYŐ */
+
+.minigame-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  padding: 90px 20px 30px;
+  background: #eee6da;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.minigame-screen.active {
+  display: flex;
+}
+
+.minigame-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.minigame-heading h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+}
+
+.minigame-heading h1 span {
+  color: #927b65;
+}
+
+.minigame-heading > p:last-child {
+  color: #968779;
+  font-size: 13px;
+}
+
+/* JÁTÉKRÁCS */
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(90vw, 380px);
+}
+
+.game-grid button {
+  aspect-ratio: 1;
+  border: 1px solid rgba(100, 80, 60, 0.08);
+  border-radius: 18px;
+  background: #D6C1A3;
+  color: #594B3E;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+.game-grid button.selected {
+  background: #C9AE86;
+  box-shadow: 0 0 20px rgba(201, 174, 134, 0.7);
+}
+
+.game-grid button.correct {
+  background: #D4AF69;
+  color: white;
+  box-shadow: 0 0 25px rgba(212, 175, 105, 0.8);
+}
+
+.game-grid button:disabled {
+  cursor: default;
+}
+
+.game-message {
+  min-height: 25px;
+  margin-top: 25px;
+  color: #715c49;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.minigame-screen .back-button {
+  position: absolute;
+  top: 25px;
+  left: 20px;
+}
+
+@media (max-width: 400px) {
+  .game-grid {
+    gap: 8px;
+  }
+
+  .game-grid button {
+    border-radius: 13px;
+    font-size: 25px;
+  }
+}

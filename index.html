@@ -30,20 +30,20 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="Napjaim főoldal" onclick="showHome(); return false;">
         <span class="brand-mark">n.</span>
-        <span>napjaim</span>
+        <span>fárasztó napjaim</span>
       </a>
-      <span class="top-note">A saját kis rendszereződ</span>
+      <span class="top-note">Üdvözöl a Somlai fejlesztői csapata!</span>
     </header>
 
     <!-- FŐMENÜ -->
     <section id="homeView" class="view active">
       <div class="welcome">
-        <p class="eyebrow">JÓ, HOGY ITT VAGY</p>
-        <h1>Tedd rendbe<br><em>a napjaidat.</em></h1>
-        <p class="intro">Egy nyugodt hely a terveidnek, találkozóidnak és apró teendőidnek.</p>
+        <p class="eyebrow">NE FELEJTS EL SEMMIT!</p>
+        <h1>Tedd rendbe<br><em>a kibaszott napjaidat.</em></h1>
+        <p class="intro">Nyugodj le a faszba, és tervezd meg a heted!</p>
       </div>
 
-      <div class="home-grid">
+            <div class="home-grid">
         <button class="home-card calendar-card" onclick="openCalendar()">
           <span class="card-icon">▦</span>
           <span class="card-label">Naptár</span>
@@ -57,6 +57,16 @@
           <span class="card-description">Jegyzetek és elintéznivalók</span>
           <span class="card-arrow">↗</span>
         </button>
+      </div>
+
+      <!-- MINIGAME -->
+      <div class="minigame-container">
+        <button class="minigame-button" onclick="openMinigame()">
+          <span>✦</span>
+          MINIGAME
+        </button>
+
+        <p>Eddigi találatok: <strong id="totalWins">0</strong></p>
       </div>
 
       <p class="home-date" id="todayText"></p>
@@ -174,6 +184,36 @@
       <p class="empty-state" id="todoEmpty">Még nincs jegyzeted. Hozz létre egyet!</p>
     </section>
 
+        <!-- MINIGAME KÉPERNYŐ -->
+    <section id="minigameScreen" class="minigame-screen">
+
+      <button class="back-button" onclick="closeMinigame()">
+        ← Főmenü
+      </button>
+
+      <div class="minigame-heading">
+        <p class="eyebrow">NAPI KIHÍVÁS</p>
+        <h1>Minigame<span>.</span></h1>
+        <p>Találd el a mai szerencseszámot!</p>
+      </div>
+
+      <div class="game-grid">
+        <button onclick="guessNumber(1)">1</button>
+        <button onclick="guessNumber(2)">2</button>
+        <button onclick="guessNumber(3)">3</button>
+        <button onclick="guessNumber(4)">4</button>
+        <button onclick="guessNumber(5)">5</button>
+        <button onclick="guessNumber(6)">6</button>
+        <button onclick="guessNumber(7)">7</button>
+        <button onclick="guessNumber(8)">8</button>
+        <button onclick="guessNumber(9)">9</button>
+      </div>
+
+      <p id="gameMessage" class="game-message">
+        Válassz egy számot!
+      </p>
+
+    </section>
   </main>
 
   <!-- ESEMÉNY MODAL -->
@@ -188,7 +228,7 @@
       </div>
 
       <label for="eventName">Esemény neve</label>
-      <input id="eventName" maxlength="70" placeholder="Pl. Születésnap" required>
+      <input id="eventName" maxlength="70" placeholder="" required>
 
       <label for="eventTime">Időpont</label>
       <input id="eventTime" type="time">
@@ -259,7 +299,7 @@
     </form>
   </dialog>
 
-  <footer>NAPJAIM <span>•</span> A TE IDŐD, A TE RENDSZERED</footer>
+  <footer>NAPJAIM <span>•</span> ÁLTALÁBAN FÁRASZTÓAK BASZKI</footer>
 
   <!-- A meglévő alkalmazás JavaScript fájlja -->
   <script src="script.js"></script>
