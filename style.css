@@ -1081,3 +1081,57 @@ footer {
     height: calc(100dvh - 44px);
   }
 }
+
+
+/* MOBILOS NAGYÍTÁS ÉS GÖRGETÉS TILTÁSA */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden !important;
+
+  position: fixed;
+  inset: 0;
+
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+}
+
+/* Ne lehessen nagyítani dupla koppintással */
+* {
+  touch-action: manipulation;
+}
+
+/* Fix alkalmazásméret */
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Ne mozduljon el az oldal */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Beviteli mezők normál működése */
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  font-size: 16px !important;
+}
+
+/* Modal ablakok */
+dialog.modal {
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
