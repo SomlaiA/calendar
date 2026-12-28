@@ -1,14 +1,14 @@
 :root {
-  --background: #eee6da;
-  --surface: #faf7f1;
-  --surface-dark: #e6dccd;
+  --background: #d8c9b5;
+  --surface: #f5eee3;
+  --surface-dark: #cbbba5;
   --text: #51463c;
   --muted: #968779;
   --brown: #927b65;
   --brown-dark: #715c49;
   --love: #dfbdb4;
   --love-light: #f0dfda;
-  --program: #e9dfd2;
+  --program: #e6d9c6;
   --green: #dce8d9;
   --green-dark: #91a78a;
   --border: #e3d9cc;
@@ -45,7 +45,9 @@ button {
 .app-shell {
   width: min(100% - 32px, 980px);
   margin: 0 auto;
-  min-height: calc(100vh - 75px);
+  height: calc(100dvh - 60px);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .topbar {
@@ -86,6 +88,10 @@ button {
 
 .view {
   display: none;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 44px 0 60px;
   animation: appear 0.3s ease;
 }
@@ -171,11 +177,11 @@ button {
 }
 
 .calendar-card {
-  background: #e9dfd2;
+  background: #cbb99f;
 }
 
 .todo-card {
-  background: #dce8d9;
+  background: #eee2cc;
 }
 
 .card-icon {
@@ -1001,7 +1007,7 @@ footer span {
   z-index: 9999;
   min-height: 100vh;
   padding: 90px 20px 30px;
-  background: #eee6da;
+  background: var(--background);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1032,3 +1038,46 @@ footer span {
   font-size: 13px;
 }
 
+
+
+/* MOBIL: a teljes oldal fix, csak az aktuális nézet görgethető. */
+html, body {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+.app-shell {
+  height: calc(100dvh - 44px);
+  min-height: 0;
+}
+
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 44px;
+  padding: 15px 10px 10px;
+  background: var(--background);
+}
+
+.modal input:not([type="radio"]):not([type="checkbox"]),
+.modal textarea,
+.modal select {
+  font-size: 16px; /* iPhone-on megakadályozza a fókusz miatti automatikus zoomot. */
+}
+
+@media (max-width: 650px) {
+  .app-shell {
+    height: calc(100dvh - 44px);
+  }
+}

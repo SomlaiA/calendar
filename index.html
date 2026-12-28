@@ -2,50 +2,62 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#eee6da">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <meta name="theme-color" content="#d8cbbb">
   <meta name="description" content="Személyes naptár és teendőlista.">
 
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <!-- Alkalmazás neve -->
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
   <title>Napjaim – Naptár és teendők</title>
 
   <!-- PWA beállítások -->
- <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="./manifest.json">
 
-<!-- Mobil / iPhone beállítások -->
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Napjaim">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <!-- Mobil / iPhone beállítások -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Napjaim">
 
-<!-- Stíluslap -->
-<link rel="stylesheet" href="style.css">
+  <!-- Stíluslap -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <main class="app-shell">
 
+    <!-- FEJLÉC -->
     <header class="topbar">
       <a class="brand" href="#" aria-label="Napjaim főoldal" onclick="showHome(); return false;">
         <span class="brand-mark">n.</span>
         <span>fárasztó napjaim</span>
       </a>
+
       <span class="top-note">Üdvözöl a Somlai fejlesztői csapata!</span>
     </header>
 
     <!-- FŐMENÜ -->
     <section id="homeView" class="view active">
+
       <div class="welcome">
         <p class="eyebrow">NE FELEJTS EL SEMMIT!</p>
-        <h1>Tedd rendbe<br><em>a kibaszott napjaidat.</em></h1>
-        <p class="intro">Nyugodj le a faszba, és tervezd meg a heted!</p>
+
+        <h1>
+          Tedd rendbe<br>
+          <em>a kibaszott napjaidat.</em>
+        </h1>
+
+        <p class="intro">
+          Nyugodj le a faszba, és tervezd meg a heted!
+        </p>
       </div>
 
-            <div class="home-grid">
+      <div class="home-grid">
+
         <button class="home-card calendar-card" onclick="openCalendar()">
           <span class="card-icon">▦</span>
           <span class="card-label">Naptár</span>
@@ -59,60 +71,93 @@
           <span class="card-description">Jegyzetek és elintéznivalók</span>
           <span class="card-arrow">↗</span>
         </button>
-      </div>
 
-      <!-- MINIGAME -->
-      
+      </div>
 
       <p class="home-date" id="todayText"></p>
     </section>
 
     <!-- NAPTÁR -->
     <section id="calendarView" class="view">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">TERVEZD MEG</p>
           <h1>Naptár<span>.</span></h1>
         </div>
-        <button class="back-button" onclick="showHome()">← Főmenü</button>
+
+        <button class="back-button" onclick="showHome()">
+          ← Főmenü
+        </button>
       </div>
 
       <div class="calendar-controls">
+
         <div class="view-switch" role="group" aria-label="Naptár nézete">
-          <span class="switch-label active" id="monthSwitchLabel">Havi</span>
-          <button class="view-toggle" id="calendarViewToggle" type="button" aria-label="Váltás heti nézetre" aria-pressed="false">
+
+          <span class="switch-label active" id="monthSwitchLabel">
+            Havi
+          </span>
+
+          <button
+            class="view-toggle"
+            id="calendarViewToggle"
+            type="button"
+            aria-label="Váltás heti nézetre"
+            aria-pressed="false">
+
             <span class="toggle-knob"></span>
           </button>
-          <span class="switch-label" id="weekSwitchLabel">Heti</span>
+
+          <span class="switch-label" id="weekSwitchLabel">
+            Heti
+          </span>
+
         </div>
 
-        <button class="today-button" id="todayButton" type="button">Ma</button>
+        <button class="today-button" id="todayButton" type="button">
+          Ma
+        </button>
+
       </div>
 
       <div class="month-toolbar">
-        <button class="round-button" id="prevMonth" aria-label="Előző időszak">‹</button>
+
+        <button class="round-button" id="prevMonth" aria-label="Előző időszak">
+          ‹
+        </button>
+
         <h2 id="monthTitle"></h2>
-        <button class="round-button" id="nextMonth" aria-label="Következő időszak">›</button>
+
+        <button class="round-button" id="nextMonth" aria-label="Következő időszak">
+          ›
+        </button>
+
       </div>
 
       <section class="weekly-summary" id="weeklySummary" aria-live="polite">
+
         <div>
           <p class="eyebrow">HETI ÖSSZEFOGLALÓ</p>
           <h3 id="summaryTitle">Ezen a héten</h3>
         </div>
 
         <div class="summary-stats">
+
           <div>
             <strong id="summaryEventCount">0</strong>
             <span>program</span>
           </div>
+
           <div>
             <strong id="summaryDayCount">0</strong>
             <span>érintett nap</span>
           </div>
+
         </div>
 
         <div class="summary-list" id="summaryList"></div>
+
       </section>
 
       <div class="calendar-grid weekday-row">
@@ -131,55 +176,96 @@
         <span class="legend-dot"></span>
         Esemény ezen a napon
       </div>
+
     </section>
 
     <!-- NAPI NÉZET -->
     <section id="dayView" class="view">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">A TE NAPOD</p>
           <h1 id="dayTitle">Nap.</h1>
         </div>
-        <button class="back-button" onclick="openCalendar()">← Naptár</button>
+
+        <button class="back-button" onclick="openCalendar()">
+          ← Naptár
+        </button>
       </div>
 
       <div class="day-content">
+
         <div class="day-date-large" id="dayDateLarge"></div>
+
         <div class="day-event-list" id="dayEventList"></div>
-        <button class="primary-button full-button" id="addEventButton">＋ Esemény hozzáadása</button>
+
+        <button class="primary-button full-button" id="addEventButton">
+          ＋ Esemény hozzáadása
+        </button>
+
       </div>
+
     </section>
 
     <!-- TEENDŐK -->
     <section id="todoView" class="view">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">APRÓ LÉPÉSEK, NAGY HALADÁS</p>
           <h1>Teendők<span>.</span></h1>
         </div>
-        <button class="back-button" onclick="showHome()">← Főmenü</button>
+
+        <button class="back-button" onclick="showHome()">
+          ← Főmenü
+        </button>
       </div>
 
       <div class="todo-toolbar">
+
         <div class="todo-toolbar-left">
+
           <div class="view-switch" role="group" aria-label="Teendők szűrése">
-            <span class="switch-label active" id="dailyTodoLabel">Mai</span>
-            <button class="view-toggle" id="todoViewToggle" type="button" aria-label="Váltás heti teendőkre" aria-pressed="false">
+
+            <span class="switch-label active" id="dailyTodoLabel">
+              Mai
+            </span>
+
+            <button
+              class="view-toggle"
+              id="todoViewToggle"
+              type="button"
+              aria-label="Váltás heti teendőkre"
+              aria-pressed="false">
+
               <span class="toggle-knob"></span>
             </button>
-            <span class="switch-label" id="weeklyTodoLabel">Heti</span>
+
+            <span class="switch-label" id="weeklyTodoLabel">
+              Heti
+            </span>
+
           </div>
+
           <p id="todoCount">A teendőid egy helyen.</p>
+
         </div>
 
-        <button class="primary-button" id="addTodoButton">＋ Új teendő</button>
+        <button class="primary-button" id="addTodoButton">
+          ＋ Új teendő
+        </button>
+
       </div>
 
       <div class="todo-grid" id="todoGrid"></div>
-      <p class="empty-state" id="todoEmpty">Még nincs jegyzeted. Hozz létre egyet!</p>
+
+      <p class="empty-state" id="todoEmpty">
+        Még nincs jegyzeted. Hozz létre egyet!
+      </p>
+
     </section>
 
-        <!-- MINIGAME KÉPERNYŐ -->
+    <!-- MINIGAME -->
     <section id="minigameScreen" class="minigame-screen">
 
       <button class="back-button" onclick="closeMinigame()">
@@ -209,28 +295,42 @@
       </p>
 
     </section>
+
   </main>
 
   <!-- ESEMÉNY MODAL -->
   <dialog id="eventDialog" class="modal">
+
     <form id="eventForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">NAPTÁR</p>
           <h2 id="eventModalTitle">Új esemény</h2>
         </div>
-        <button type="button" class="close-button" data-close="eventDialog">×</button>
+
+        <button type="button" class="close-button" data-close="eventDialog">
+          ×
+        </button>
       </div>
 
       <label for="eventName">Esemény neve</label>
-      <input id="eventName" maxlength="70" placeholder="" required>
+
+      <input
+        id="eventName"
+        maxlength="70"
+        required>
 
       <label for="eventTime">Időpont</label>
-      <input id="eventTime" type="time">
+
+      <input
+        id="eventTime"
+        type="time">
 
       <label>Esemény kategóriája</label>
 
       <div class="category-options" id="eventCategoryOptions">
+
         <label class="category-option">
           <input type="radio" name="eventCategory" value="love">
           <span class="category-swatch love-swatch"></span>
@@ -242,35 +342,64 @@
           <span class="category-swatch program-swatch"></span>
           <span class="category-option-text">Program</span>
         </label>
+
       </div>
 
-      <label for="eventDetails">Megjegyzés <span class="optional">(nem kötelező)</span></label>
-      <textarea id="eventDetails" rows="3" maxlength="300" placeholder="Írj ide néhány részletet..."></textarea>
+      <label for="eventDetails">
+        Megjegyzés
+        <span class="optional">(nem kötelező)</span>
+      </label>
+
+      <textarea
+        id="eventDetails"
+        rows="3"
+        maxlength="300"
+        placeholder="Írj ide néhány részletet..."></textarea>
 
       <div class="modal-actions">
-        <button type="button" class="text-button" id="deleteEventButton">Törlés</button>
-        <button type="submit" class="primary-button">Mentés</button>
+
+        <button type="button" class="text-button" id="deleteEventButton">
+          Törlés
+        </button>
+
+        <button type="submit" class="primary-button">
+          Mentés
+        </button>
+
       </div>
+
     </form>
+
   </dialog>
 
   <!-- TEENDŐ MODAL -->
   <dialog id="todoDialog" class="modal">
+
     <form id="todoForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">JEGYZET</p>
           <h2 id="todoModalTitle">Új teendő</h2>
         </div>
-        <button type="button" class="close-button" data-close="todoDialog">×</button>
+
+        <button type="button" class="close-button" data-close="todoDialog">
+          ×
+        </button>
       </div>
 
       <label for="todoTitle">Cím</label>
-      <input id="todoTitle" maxlength="70" placeholder="Mit kell elintézned?" required>
+
+      <input
+        id="todoTitle"
+        maxlength="70"
+        placeholder="Mit kell elintézned?"
+        required>
 
       <label>Teendő típusa</label>
 
       <div class="category-options todo-type-options">
+
         <label class="category-option">
           <input type="radio" name="todoType" value="daily" checked>
           <span class="category-swatch todo-daily-swatch"></span>
@@ -282,25 +411,40 @@
           <span class="category-swatch todo-weekly-swatch"></span>
           <span class="category-option-text">Heti teendő</span>
         </label>
+
       </div>
 
       <label for="todoNote">Megjegyzés</label>
-      <textarea id="todoNote" rows="4" maxlength="400" placeholder="Részletek, ötletek..."></textarea>
+
+      <textarea
+        id="todoNote"
+        rows="4"
+        maxlength="400"
+        placeholder="Részletek, ötletek..."></textarea>
 
       <div class="modal-actions">
-        <button type="button" class="text-button" id="deleteTodoButton">Törlés</button>
-        <button type="submit" class="primary-button">Mentés</button>
+
+        <button type="button" class="text-button" id="deleteTodoButton">
+          Törlés
+        </button>
+
+        <button type="submit" class="primary-button">
+          Mentés
+        </button>
+
       </div>
+
     </form>
+
   </dialog>
 
-  <footer>NAPJAIM <span>•</span> ÁLTALÁBAN FÁRASZTÓAK BASZKI</footer>
+  <!-- LÁBLÉC -->
+  <footer>
+    NAPJAIM <span>•</span> ÁLTALÁBAN FÁRASZTÓAK BASZKI
+  </footer>
 
-  <!-- A meglévő alkalmazás JavaScript fájlja -->
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
-
-  <!-- Offline működés / Service Worker -->
-
 
 </body>
 </html>
