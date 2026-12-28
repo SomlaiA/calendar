@@ -1303,3 +1303,38 @@ body {
 .todo-daily-swatch {
   background: #eee5d9 !important;
 }
+/* Napi nézet felső világos panelje */
+#dayView .section-heading {
+  background: #eee5d9;
+  padding: 22px;
+  margin-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+
+#dayView .day-content {
+  background: #eee5d9;
+  padding: 0 22px 18px;
+  border-radius: 0 0 18px 18px;
+}
+
+#dayView .day-date-large {
+  margin-bottom: 0;
+  padding: 10px 0 18px;
+}
+html,
+body {
+  position: static !important;
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+.app-shell {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+.topbar,
+footer {
+  position: static !important;
+}
