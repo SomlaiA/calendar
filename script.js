@@ -77,6 +77,11 @@ function showHome() {
 }
 
 function openCalendar() {
+  currentMonth = new Date();
+
+  calendarMode = "month";
+  setCalendarMode("month");
+
   showView("calendarView");
   renderCalendar();
 }

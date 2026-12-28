@@ -26,7 +26,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
+  background: #e8dfd2;
   color: var(--text);
   font-family: "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -45,9 +45,10 @@ button {
 .app-shell {
   width: min(100% - 32px, 980px);
   margin: 0 auto;
-  height: calc(100dvh - 60px);
-  min-height: 0;
-  overflow: hidden;
+  min-height: calc(100vh - 75px);
+  background: #d8cbbb;
+  border-radius: 22px;
+  padding: 0 22px;
 }
 
 .topbar {
@@ -1134,4 +1135,171 @@ dialog.modal {
   max-height: 85dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* Külső világosabb keret */
+body {
+  background: #e8dfd2;
+}
+
+/* Középső alkalmazás */
+.app-shell {
+  background: #d8cbbb;
+  border-radius: 22px;
+  padding: 0 22px;
+}
+
+/* Felső fejléc – sötétebb bézs marad */
+.topbar {
+  background: #c8b8a5;
+  border-radius: 16px 16px 0 0;
+  padding: 26px 18px;
+}
+
+/* A fejléc szövege maradjon jól látható */
+.brand,
+.top-note {
+  color: #51463c;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #d8cbbb;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.topbar {
+  border-radius: 0;
+}
+
+.todo-card .section-header {
+  background: #eee3d2;
+  border-radius: 12px 12px 0 0;
+  padding: 14px 18px;
+}
+
+.todo-card {
+  background: #e2d5c3;
+}
+/* Eseménykategóriák új színei */
+
+/* Szerelmem – bordós, áttetsző */
+:root {
+  --love: #b97878;
+  --love-light: rgba(160, 85, 85, 0.22);
+
+  /* Program – barnás, áttetsző */
+  --program: rgba(145, 105, 70, 0.22);
+}
+
+/* Általános esemény */
+.event-card:not(.event-love):not(.event-program) {
+  background: #d0bfa9;
+}
+
+/* Szerelmem */
+.event-love {
+  background: var(--love-light);
+}
+
+/* Program */
+.event-program {
+  background: var(--program);
+}
+
+/* Naptárban megjelenő események */
+.day-cell.has-love-event {
+  background: var(--love-light);
+}
+
+.day-cell.has-program-event {
+  background: var(--program);
+}
+
+/* Kategóriacímkék */
+.love-chip {
+  background: rgba(160, 85, 85, 0.35);
+}
+
+.program-chip {
+  background: rgba(145, 105, 70, 0.35);
+}
+
+/* Kategóriaválasztó pöttyök */
+.love-swatch {
+  background: #b97878;
+}
+
+.program-swatch {
+  background: #916946;
+}
+
+/* Naptár felső fejlécpanel */
+#calendarView .section-heading {
+  background: #eee5d9;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 18px 18px 0 0;
+}
+
+#calendarView .calendar-controls {
+  background: #eee5d9;
+  padding: 0 22px 22px;
+  margin-top: -20px;
+  border-radius: 0 0 18px 18px;
+}
+#calendarView {
+  padding-top: 15px;
+}
+
+#calendarView .section-heading {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+#todoView {
+  padding-top: 15px;
+}
+
+#todoView .section-heading {
+  margin-top: 0;
+  margin-bottom: 15px;
+  padding: 22px;
+  background: #eee5d9;
+  border-radius: 18px 18px 0 0;
+}
+
+#todoView .todo-toolbar {
+  margin-top: -15px;
+  padding: 0 22px 22px;
+  background: #eee5d9;
+  border-radius: 0 0 18px 18px;
+}
+.calendar-card {
+  background: #c8b8a5;
+}
+.todo-daily-swatch {
+  background: #dce8d9;
+}
+
+.todo-daily {
+  background: #eee5d9;
+}
+.todo-daily-swatch {
+  background: #eee5d9 !important;
 }
