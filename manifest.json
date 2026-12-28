@@ -1,0 +1,19 @@
+{
+  "name": "Napjaim",
+  "short_name": "Napjaim",
+  "description": "Személyes naptár és teendőlista",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f4ef",
+  "theme_color": "#b49a83",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

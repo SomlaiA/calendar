@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+
+  <rect width="512" height="512" rx="115" fill="#b49a83"/>
+
+  <!-- Nyitott könyv -->
+  <g fill="none" stroke="#ffffff"
+     stroke-width="15"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M256 205
+             C220 165 150 155 95 175
+             L95 345
+             C155 325 220 335 256 375"/>
+
+    <path d="M256 205
+             C292 165 362 155 417 175
+             L417 345
+             C357 325 292 335 256 375"/>
+
+    <path d="M256 205 V375"/>
+  </g>
+
+  <!-- Mérleg -->
+  <g fill="none" stroke="#ffffff"
+     stroke-width="10"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M256 218 V310"/>
+    <path d="M207 232 H305"/>
+    <path d="M256 310 L235 330 H277 Z"/>
+
+    <path d="M207 232 L180 280"/>
+    <path d="M207 232 L234 280"/>
+    <path d="M180 280 Q207 315 234 280"/>
+
+    <path d="M305 232 L278 280"/>
+    <path d="M305 232 L332 280"/>
+    <path d="M278 280 Q305 315 332 280"/>
+
+    <circle cx="256" cy="210" r="9" fill="#ffffff" stroke="none"/>
+  </g>
+
+</svg>
