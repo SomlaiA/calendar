@@ -1354,3 +1354,37 @@ footer {
   font-size: 25px;
   background: transparent !important;
 }
+.topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 17px;
+}
+
+.brand > span:last-child {
+  white-space: nowrap;
+}
+
+.top-note {
+  white-space: nowrap;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 650px) {
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+  }
+
+  .top-note {
+    font-size: 9px;
+  }
+}
