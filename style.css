@@ -1348,4 +1348,9 @@ footer {
 
 .round-button:hover {
   background: rgba(0, 0, 0, 0.05) !important;
+}.card-arrow {
+  color: #51463c !important;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  background: transparent !important;
 }
